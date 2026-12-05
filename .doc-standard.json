@@ -1,0 +1,79 @@
+{
+  "required": [
+    ".cursor/rules/michelpictures-core.mdc",
+    ".cursor/rules/michelpictures-safe-dev.mdc",
+    "docs/STATUS.md",
+    "docs/ROADMAP.md",
+    ".cursorrules",
+    "docs/STATUS_ARCHIVE.md"
+  ],
+  "canon": [
+    ".cursorrules",
+    ".cursor/rules/michelpictures-core.mdc",
+    ".cursor/rules/michelpictures-safe-dev.mdc",
+    "docs/STATUS.md",
+    "docs/ROADMAP.md",
+    "README.md"
+  ],
+  "core_file": ".cursor/rules/michelpictures-core.mdc",
+  "core_must_contain": [
+    "alwaysApply: true",
+    "feature/",
+    "смоки зелёные",
+    "явной команде",
+    "Один факт — одно место",
+    "Без воды",
+    "Факт / Гипотеза / Дыра",
+    "к работе",
+    "не знаю"
+  ],
+  "core_forbidden_regex": [
+    "\\b20\\d\\d-\\d\\d-\\d\\d\\b",
+    "\\b\\d{1,2}\\.\\d{2}\\.20\\d\\d\\b",
+    "\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b"
+  ],
+  "status_file": "docs/STATUS.md",
+  "roadmap_file": "docs/ROADMAP.md",
+  "max_lines": {
+    ".cursor/rules/michelpictures-core.mdc": 90,
+    ".cursor/rules/michelpictures-safe-dev.mdc": 130,
+    "docs/STATUS.md": 120,
+    "docs/ROADMAP.md": 220
+  },
+  "max_bytes": {
+    ".cursor/rules/michelpictures-core.mdc": 9000,
+    ".cursor/rules/michelpictures-safe-dev.mdc": 10000,
+    "docs/STATUS.md": 16000,
+    "docs/ROADMAP.md": 20000
+  },
+  "max_line_chars": 400,
+  "max_date_gap_days": 3,
+  "hash_check": "warn",
+  "max_done_lines": 25,
+  "bare_names": "info",
+  "stale_terms": [
+    "admin-ajax",
+    "WordPress admin"
+  ],
+  "ok_markers": [
+    "выкл", "снят", "истори", "legacy", "устарел", "не тащить", "не трогать",
+    "off", "=0", "⏸", "без «да»", "заглушк"
+  ],
+  "ignore_paths": [
+    "_add_gutter.py",
+    "_audit_kino_live.py",
+    "_bust_cache.py",
+    "_check_live_kino.py",
+    "_diag_kino.py",
+    "_dns_check.py",
+    "_git_vs_html_kino.py",
+    "_inventory_deep.py",
+    "_inventory_galleries.py",
+    "_make_kino_thumbs.py",
+    "_probe_all_kino.py",
+    "_remap_kino_thumbs.py",
+    "_verify_kino_previews.py",
+    "_visual_kino_check.py"
+  ],
+  "index_skip_dirs": []
+}

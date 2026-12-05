@@ -1,0 +1,16 @@
+# временные скрипты агента
+_*.py
+__pycache__/
+*.pyc
+
+# бэкапы и дампы — только вне репо
+*.sql
+uploads.zip
+*.tar.gz
+*.tar.gz.zip
+
+# локальный мусор
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
