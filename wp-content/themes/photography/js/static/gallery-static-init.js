@@ -59,15 +59,14 @@
     setTimeout(run, 2000);
   }
 
-  // Высота коробки = окно, не кадр. Слайды — стопкой (CSS absolute), высоту только на оболочке.
+  // Высота коробки = оставшееся окно (без потолка 750). Слайды — стопкой, высота только на оболочке.
   function fitHomeSlider($slider) {
     if (!$slider || !$slider.length) return;
-    var maxH = parseInt($slider.attr("data-height") || "750", 10) || 750;
     var minH = window.innerWidth < 768 ? 220 : 360;
     var top = Math.max(0, Math.round($slider[0].getBoundingClientRect().top));
-    var bottomPad = window.innerWidth < 768 ? 16 : 24;
+    var bottomPad = 0;
     var avail = Math.floor(window.innerHeight - top - bottomPad);
-    var h = Math.max(minH, Math.min(maxH, avail > 0 ? avail : maxH));
+    var h = Math.max(minH, avail > 0 ? avail : window.innerHeight);
     $slider.css("height", h + "px");
     $slider.find(".slides").css("height", h + "px");
     $slider.closest(".slider_wrapper").css("height", h + "px");

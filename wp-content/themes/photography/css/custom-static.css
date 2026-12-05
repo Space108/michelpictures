@@ -222,7 +222,16 @@ html[data-style=fullscreen] .top_bar.hasbg, .top_bar.hasbg
     background: # 000 !important;
 }
 
-/* Home flexslider: стабильная коробка под экран; слайды стопкой (fade), не столбиком */
+/* Home flexslider: вплотную к сайдбару + на всю высоту окна; слайды стопкой (fade) */
+/* ppb_wrapper уже сдвинут на 265px — второй margin у .slider_wrapper давал дыру */
+body.home .ppb_wrapper .one:has(.flexslider.tg_gallery.fullwidth) {
+	padding: 0 !important;
+}
+body.home .ppb_wrapper .slider_wrapper:has(.flexslider.tg_gallery.fullwidth) {
+	width: 100% !important;
+	margin-left: 0 !important;
+	min-height: 100dvh;
+}
 .slider_wrapper:has(.flexslider.tg_gallery.fullwidth) {
 	min-height: 40vh;
 }
@@ -231,7 +240,7 @@ html[data-style=fullscreen] .top_bar.hasbg, .top_bar.hasbg
 	overflow: hidden;
 	background: #111;
 	width: 100%;
-	height: min(750px, calc(100dvh - 10rem));
+	height: 100dvh;
 	min-height: 220px;
 	box-sizing: border-box;
 }
@@ -288,8 +297,11 @@ body.home #footer-wrapper {
 	display: none !important;
 }
 @media only screen and (max-width: 767px) {
+	body.home .ppb_wrapper .slider_wrapper:has(.flexslider.tg_gallery.fullwidth) {
+		min-height: calc(100dvh - 7rem);
+	}
 	.flexslider.tg_gallery.fullwidth {
-		height: min(750px, calc(100dvh - 11rem));
+		height: calc(100dvh - 7rem);
 		min-height: 220px;
 	}
 	.flexslider.tg_gallery.fullwidth .gallery_image_caption {
