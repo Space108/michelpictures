@@ -44,7 +44,7 @@
 
 - ✅ Статика на GitHub Pages + CNAME `michelpictures.ru`
 - ✅ Static JS вместо admin-ajax (снят); починен раздел «За кадром» / kino
-- ✅ Скачаны и проверены бэкапы Timeweb; хостинг вычищен; домен оставлен
+- ✅ Скачаны и проверены бэкапы Timeweb; хостинг вычищен; домен оставлен; тариф Парковка (ТП 2026-12-05)
 - ✅ Docs-standard в `feature/docs-standard`
 - ✅ `uploads.zip` распакован в `wp-content/uploads` (~5042 image)
 - ✅ Списки галерей из SQL: fotosessii 42 / reportage 34 / kino 88 (все local)
@@ -75,10 +75,6 @@
 ### C. Рефакторинг
 
 - ☐ Временные `_*.py` → `.gitignore` или убрать
-
-### D. Эксплуатация
-
-- ☐ Ответ в тикет Timeweb №13248333 (Мишаня)
 
 ---
 
