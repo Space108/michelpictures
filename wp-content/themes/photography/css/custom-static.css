@@ -222,5 +222,82 @@ html[data-style=fullscreen] .top_bar.hasbg, .top_bar.hasbg
     background: # 000 !important;
 }
 
+/* Home flexslider: стабильная коробка под экран; слайды стопкой (fade), не столбиком */
+.slider_wrapper:has(.flexslider.tg_gallery.fullwidth) {
+	min-height: 40vh;
+}
+.flexslider.tg_gallery.fullwidth {
+	position: relative;
+	overflow: hidden;
+	background: #111;
+	width: 100%;
+	height: min(750px, calc(100dvh - 10rem));
+	min-height: 220px;
+	box-sizing: border-box;
+}
+.flexslider.tg_gallery.fullwidth .slides {
+	position: relative;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+/* важно: absolute + один слой, иначе после 1-го слайда видна «чернота» (opacity:0 сверху) */
+.flexslider.tg_gallery.fullwidth .slides > li {
+	position: absolute !important;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	height: 100% !important;
+	margin: 0 !important;
+}
+.flexslider.tg_gallery.fullwidth .slides > li > img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center center;
+}
+.flexslider.tg_gallery.fullwidth .gallery_image_caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 3;
+	min-height: 72px;
+	max-height: 96px;
+	overflow: hidden;
+	margin: 0;
+	padding: 14px 20px;
+	box-sizing: border-box;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+	color: #fff;
+	font-style: normal;
+	line-height: 1.4;
+	text-align: left;
+}
+.flexslider.tg_gallery.fullwidth .gallery_image_caption a {
+	color: #81d742;
+	text-decoration: none;
+}
+.flexslider.tg_gallery.fullwidth .gallery_image_caption:empty {
+	visibility: hidden;
+}
+/* зелёный копирайт на главной не нужен — только мешает композиции */
+body.home #footer-wrapper {
+	display: none !important;
+}
+@media only screen and (max-width: 767px) {
+	.flexslider.tg_gallery.fullwidth {
+		height: min(750px, calc(100dvh - 11rem));
+		min-height: 220px;
+	}
+	.flexslider.tg_gallery.fullwidth .gallery_image_caption {
+		min-height: 64px;
+		max-height: 88px;
+		padding: 12px 14px;
+		font-size: 13px;
+	}
+}
 
 

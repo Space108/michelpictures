@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PREVIEW · MichelPictures Gallery UX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./proto.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <p class="badge">TEST PREVIEW · NEW GALLERY UX</p>
+      <h1 class="hero__brand"><span>Михаил</span><span>Колядин</span></h1>
+      <p class="hero__line">
+        Киношный тёмный прототип: крупные кадры, плавное появление, лёгкий киберпанк-акцент.
+        Это не боевая страница — песочница для UX.
+      </p>
+      <div class="hero__meta">
+        <span>Раздел: <b id="section-label">fotosessii</b></span>
+        <span>Кадров: <b id="count">—</b></span>
+        <span>Источник: SQL + uploads</span>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Разделы галереи">
+      <button type="button" class="tab is-active" data-slug="fotosessii">Фотосессии</button>
+      <button type="button" class="tab" data-slug="reportage">Репортаж</button>
+      <button type="button" class="tab" data-slug="kino">За кадром</button>
+    </nav>
+
+    <main id="grid" class="grid" aria-live="polite"></main>
+
+    <p class="note">
+      Все фото уже вытащены из базы: fotosessii 42 · reportage 34 · kino 88 (локально OK).
+      Открой этот файл через локальный сервер из корня сайта, иначе JSON/картинки могут не подтянуться.
+      Боевые страницы пока не трогаем. ← <a href="../">на главную</a>
+    </p>
+  </div>
+
+  <div class="lb" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр фото">
+    <button type="button" class="lb__close" id="lb-close" aria-label="Закрыть">✕</button>
+    <button type="button" class="lb__nav prev" id="lb-prev" aria-label="Предыдущее">‹</button>
+    <div class="lb__img-wrap">
+      <img id="lb-img" alt="" />
+    </div>
+    <button type="button" class="lb__nav next" id="lb-next" aria-label="Следующее">›</button>
+  </div>
+
+  <script>
+    // sync section label with tabs
+    document.getElementById("tabs").addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".tab");
+      if (!btn) return;
+      document.getElementById("section-label").textContent = btn.dataset.slug;
+    });
+  </script>
+  <script src="./proto.js"></script>
+</body>
+</html>

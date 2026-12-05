@@ -59,12 +59,25 @@
     setTimeout(run, 2000);
   }
 
+  // Высота коробки = окно, не кадр. Слайды — стопкой (CSS absolute), высоту только на оболочке.
+  function fitHomeSlider($slider) {
+    if (!$slider || !$slider.length) return;
+    var maxH = parseInt($slider.attr("data-height") || "750", 10) || 750;
+    var minH = window.innerWidth < 768 ? 220 : 360;
+    var top = Math.max(0, Math.round($slider[0].getBoundingClientRect().top));
+    var bottomPad = window.innerWidth < 768 ? 16 : 24;
+    var avail = Math.floor(window.innerHeight - top - bottomPad);
+    var h = Math.max(minH, Math.min(maxH, avail > 0 ? avail : maxH));
+    $slider.css("height", h + "px");
+    $slider.find(".slides").css("height", h + "px");
+    $slider.closest(".slider_wrapper").css("height", h + "px");
+  }
+
   function initFlexsliders() {
     $(".flexslider").each(function () {
       var $slider = $(this);
       if ($slider.data("flexslider")) return;
-      var h = parseInt($slider.attr("data-height") || "0", 10);
-      $slider.find(".slides > li").css("display", "block");
+      fitHomeSlider($slider);
       if ($.fn.flexslider) {
         $slider.flexslider({
           animation: "fade",
@@ -73,16 +86,14 @@
           directionNav: true,
           slideshowSpeed: 5000,
           animationSpeed: 600,
-          smoothHeight: true,
+          smoothHeight: false,
           start: function () {
+            fitHomeSlider($slider);
             $(window).trigger("hwparallax.reconfigure");
           },
         });
       } else {
-        $slider.find(".slides > li").show().first().siblings().hide();
-      }
-      if (h > 0) {
-        $slider.find(".slides > li").css("min-height", h + "px");
+        $slider.find(".slides > li").hide().first().show();
       }
     });
   }
@@ -92,5 +103,15 @@
       initMasonry($(this));
     });
     initFlexsliders();
+
+    var resizeTimer;
+    $(window).on("resize orientationchange", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        $(".flexslider.tg_gallery.fullwidth").each(function () {
+          fitHomeSlider($(this));
+        });
+      }, 120);
+    });
   });
 })(jQuery);
