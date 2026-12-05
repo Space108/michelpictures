@@ -80,12 +80,30 @@ a { color: inherit; }
 
 /* rail */
 .rail-head { padding: 2.2rem clamp(20px, 4vw, 56px) .8rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.rail-head h2 { margin: 0; font-family: var(--font-menu); font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.03em; }
+.rail-head h2,
+.rail-head__title {
+  margin: 0; font-family: var(--font-menu); font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.03em;
+  appearance: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-align: left;
+}
+.rail-head__title:hover { color: var(--hover); }
 .rail-head p { margin: 0; color: var(--muted); font-size: .85rem; }
 .rail-head--sm { padding-top: 2.6rem; }
+.rail-wrap { position: relative; }
 .rail {
   display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
   padding: .4rem clamp(20px, 4vw, 56px) 1.2rem; scrollbar-width: thin; scrollbar-color: var(--red) transparent;
+  scroll-behavior: auto;
+}
+.rail-nav {
+  position: absolute; top: 42%; transform: translateY(-50%); z-index: 2;
+  width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.22); background: rgba(0,0,0,.45);
+  color: #fff; font-size: 22px; cursor: pointer; opacity: 0; transition: opacity .25s, background .2s;
+}
+.rail-wrap:hover .rail-nav { opacity: 1; }
+.rail-nav:hover { background: var(--red); border-color: var(--red); }
+.rail-nav.prev { left: 8px; } .rail-nav.next { right: 8px; }
+@media (max-width: 900px) {
+  .rail-nav { opacity: .85; width: 36px; height: 36px; font-size: 18px; }
 }
 .pcard {
   flex: 0 0 clamp(200px, 19vw, 260px); scroll-snap-align: start; cursor: pointer; position: relative;

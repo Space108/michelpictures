@@ -58,22 +58,67 @@
     heroTimer = setInterval(() => showHero(heroIdx + 1), 6000);
   }
 
-  /* ---------- rail / duo ---------- */
+  /* ---------- rail / duo (карусель по кругу) ---------- */
+  let railSetW = 0;
+  let railBusy = false;
+
+  function makePcard(p) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pcard";
+    b.dataset.pi = String(data.projects.indexOf(p));
+    const n = p.items.length;
+    const ending = n % 10 === 1 && n % 100 !== 11 ? "кадр" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "кадра" : "кадров";
+    b.innerHTML =
+      `<img src="${esc(p.thumb)}" alt="" loading="lazy" />` +
+      `<span class="pcard__t"><span class="pcard__y">${esc(p.year || "")}</span>` +
+      `<span class="pcard__n">${esc(p.film)}</span><span class="pcard__c">${n} ${ending}</span></span>`;
+    b.addEventListener("click", () => go("p/" + b.dataset.pi));
+    return b;
+  }
+
+  function measureRailSet() {
+    const rail = $("rail");
+    const cards = rail.querySelectorAll(".pcard");
+    if (cards.length < 2) return 0;
+    // ширина одного набора = offset от 0-го копии 2-го набора
+    const n = data.projects.filter((p) => p.items.length).length;
+    if (!n) return 0;
+    return cards[n].offsetLeft - cards[0].offsetLeft;
+  }
+
+  function snapRailLoop() {
+    const rail = $("rail");
+    if (!railSetW) return;
+    if (rail.scrollLeft < railSetW * 0.5) {
+      rail.scrollLeft += railSetW;
+    } else if (rail.scrollLeft > railSetW * 1.5) {
+      rail.scrollLeft -= railSetW;
+    }
+  }
+
+  function railStep(dir) {
+    const rail = $("rail");
+    const card = rail.querySelector(".pcard");
+    if (!card) return;
+    const step = card.getBoundingClientRect().width + 16;
+    railBusy = true;
+    rail.scrollBy({ left: dir * step, behavior: "smooth" });
+    setTimeout(() => { snapRailLoop(); railBusy = false; }, 420);
+  }
+
   function buildRail() {
     const rail = $("rail");
     rail.innerHTML = "";
     const projs = data.projects.filter((p) => p.items.length);
     $("proj-count").textContent = String(projs.length);
-    projs.forEach((p, idx) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "pcard";
-      b.innerHTML =
-        `<img src="${esc(p.thumb)}" alt="" loading="lazy" />` +
-        `<span class="pcard__t"><span class="pcard__y">${esc(p.year || "")}</span>` +
-        `<span class="pcard__n">${esc(p.film)}</span><span class="pcard__c">${p.items.length} кадров</span></span>`;
-      b.addEventListener("click", () => go("p/" + data.projects.indexOf(p)));
-      rail.append(b);
+    // три копии подряд → крутим бесконечно
+    for (let copy = 0; copy < 3; copy++) {
+      projs.forEach((p) => rail.append(makePcard(p)));
+    }
+    requestAnimationFrame(() => {
+      railSetW = measureRailSet();
+      if (railSetW) rail.scrollLeft = railSetW;
     });
   }
 
@@ -167,6 +212,13 @@
     viewHome.hidden = false;
     setActive("home");
     restartHero();
+    requestAnimationFrame(() => {
+      railSetW = measureRailSet();
+      const rail = $("rail");
+      if (railSetW && (rail.scrollLeft < railSetW * 0.4 || rail.scrollLeft > railSetW * 1.6)) {
+        rail.scrollLeft = railSetW;
+      }
+    });
   }
 
   function showList(kicker, name, items, link) {
@@ -257,8 +309,7 @@
     if (!a) return;
     e.preventDefault();
     $("side-nav").classList.remove("is-open");
-    go(a.dataset.view === "home" ? "home" : a.dataset.view === "kino" ? "home" : a.dataset.view);
-    if (a.dataset.view === "kino") setTimeout(() => $("rail").scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    go(a.dataset.view);
   });
   document.querySelector(".side__logo").addEventListener("click", (e) => { e.preventDefault(); go("home"); });
   $("burger").onclick = () => $("side-nav").classList.toggle("is-open");
@@ -266,6 +317,54 @@
   $("hero-open").onclick = () => { const p = heroSlides[heroIdx]; go("p/" + data.projects.indexOf(p)); };
   $("hero-prev").onclick = () => { showHero(heroIdx - 1); restartHero(); };
   $("hero-next").onclick = () => { showHero(heroIdx + 1); restartHero(); };
+  $("projects-open").onclick = () => go("kino");
+  $("rail-prev").onclick = () => railStep(-1);
+  $("rail-next").onclick = () => railStep(1);
+
+  const railEl = $("rail");
+  const railWrap = document.querySelector(".rail-wrap");
+  railEl.addEventListener("scroll", () => {
+    if (railBusy || !railSetW) return;
+    snapRailLoop();
+  }, { passive: true });
+
+  // колесо мыши над лентой → горизонтальная карусель (по карточке)
+  let wheelLock = 0;
+  const onRailWheel = (e) => {
+    if (viewHome.hidden) return;
+    const dy = e.deltaY;
+    const dx = e.deltaX;
+    if (Math.abs(dy) < 1 && Math.abs(dx) < 1) return;
+    e.preventDefault();
+    e.stopPropagation();
+    let delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+    if (e.deltaMode === 1) delta *= 40;
+    if (e.deltaMode === 2) delta *= railEl.clientWidth;
+    const now = Date.now();
+    if (now - wheelLock < 260) return;
+    wheelLock = now;
+    railStep(delta > 0 ? 1 : -1);
+  };
+  railWrap.addEventListener("wheel", onRailWheel, { passive: false });
+  railEl.addEventListener("wheel", onRailWheel, { passive: false });
+
+  let railDragX = 0;
+  let railDragLeft = 0;
+  let railDragging = false;
+  railEl.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    railDragging = true;
+    railDragX = e.clientX;
+    railDragLeft = railEl.scrollLeft;
+    railEl.setPointerCapture(e.pointerId);
+  });
+  railEl.addEventListener("pointermove", (e) => {
+    if (!railDragging) return;
+    railEl.scrollLeft = railDragLeft - (e.clientX - railDragX);
+  });
+  const endDrag = () => { if (!railDragging) return; railDragging = false; snapRailLoop(); };
+  railEl.addEventListener("pointerup", endDrag);
+  railEl.addEventListener("pointercancel", endDrag);
 
   const dataUrl = document.currentScript && document.currentScript.src
     ? new URL("data.json", document.currentScript.src).href

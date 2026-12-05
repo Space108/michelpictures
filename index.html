@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Sora:wght@300;400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site/site.css?v=20261205g" />
+  <link rel="stylesheet" href="assets/site/site.css?v=20261205i" />
 </head>
 <body>
   <aside class="side" aria-label="Главное меню">
@@ -46,10 +46,14 @@
       </div>
 
       <div class="rail-head">
-        <h2>Проекты</h2>
+        <button type="button" class="rail-head__title" id="projects-open" title="Все кадры «за кадром»">Проекты</button>
         <p><span id="proj-count">—</span> фильмов · кадры «за кадром»</p>
       </div>
-      <div class="rail" id="rail"></div>
+      <div class="rail-wrap">
+        <button type="button" class="rail-nav prev" id="rail-prev" aria-label="Назад">‹</button>
+        <div class="rail" id="rail" tabindex="0" aria-label="Проекты, карусель"></div>
+        <button type="button" class="rail-nav next" id="rail-next" aria-label="Вперёд">›</button>
+      </div>
 
       <div class="rail-head rail-head--sm">
         <h2>Ещё</h2>
@@ -80,6 +84,6 @@
     <div class="lb__count" id="lb-count"></div>
   </div>
 
-  <script src="assets/site/site.js?v=20261205g"></script>
+  <script src="assets/site/site.js?v=20261205i"></script>
 </body>
 </html>
