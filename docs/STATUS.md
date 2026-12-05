@@ -68,7 +68,7 @@
 ### Ждёт / ограничения
 
 - Свежего полного бэкапа из «Резервные копии» Timeweb на диске нет — есть `uploads.zip` + SQL + срезы 2018.
-- Live `https://michelpictures.ru/` после merge в `main` (2026-12-05): отдаёт #4 (`assets/site/`), css/js **200**, на главной «Проекты».
+- Live `https://michelpictures.ru/` после merge `472cb64` (2026-12-05): #4 + карусель/колесо (`?v=20261205i`), css/js **200**, Pages `built`; локально плитки 42/88, lightbox OK.
 
 ### Ждёт решения человека
 
