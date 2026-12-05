@@ -17,8 +17,18 @@
   const title = (s) => (s || "").toLowerCase().replace(/(^|[\s.«"(-])([а-яёa-z])/g, (m, a, b) => a + b.toUpperCase());
 
   /* ---------- hero ---------- */
+  // «Объявлен мёртвым» / «Старая гвардия» — убраны по фидбеку;
+  // «Зелёный фургон» в слайдере даже с 2 кадрами; «Право на правду» — в приоритете.
+  const HERO_SKIP = new Set(["ОБЪЯВЛЕН МЁРТВЫМ", "СТАРАЯ ГВАРДИЯ. ОГНЕННЫЙ СЛЕД"]);
+  const HERO_FIRST = ["ПРАВО НА ПРАВДУ", "ЗЕЛЁНЫЙ ФУРГОН. СОВСЕМ ДРУГАЯ ИСТОРИЯ"];
+
   function buildHero() {
-    const projs = data.projects.filter((p) => p.items.length >= 3 && p.year).slice(0, 8);
+    const byFilm = new Map(data.projects.map((p) => [p.film, p]));
+    const first = HERO_FIRST.map((f) => byFilm.get(f)).filter((p) => p && p.items.length && p.year);
+    const rest = data.projects.filter(
+      (p) => p.year && p.items.length >= 3 && !HERO_SKIP.has(p.film) && !HERO_FIRST.includes(p.film)
+    );
+    const projs = [...first, ...rest].slice(0, 8);
     const box = $("hero-slides");
     const dots = $("hero-dots");
     box.innerHTML = "";
@@ -366,9 +376,14 @@
   railEl.addEventListener("pointerup", endDrag);
   railEl.addEventListener("pointercancel", endDrag);
 
-  const dataUrl = document.currentScript && document.currentScript.src
-    ? new URL("data.json", document.currentScript.src).href
-    : "assets/site/data.json";
+  const dataUrl = (() => {
+    const scriptSrc = document.currentScript && document.currentScript.src;
+    if (!scriptSrc) return "assets/site/data.json";
+    const u = new URL("data.json", scriptSrc);
+    const v = new URL(scriptSrc).searchParams.get("v");
+    if (v) u.searchParams.set("v", v);
+    return u.href;
+  })();
 
   fetch(dataUrl)
     .then((r) => r.json())
