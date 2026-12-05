@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PREVIEW #5 · Без сайдбара · Режиссёрский показ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Sora:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./proto.css" />
+</head>
+<body>
+  <header class="top" id="top">
+    <a class="brand" href="#kino" data-route="kino">
+      <b>МИХАИЛ КОЛЯДИН</b><span>Pro фотограф</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#kino" data-route="kino">За кадром</a>
+      <a href="#fotosessii" data-route="fotosessii">Фотосессии</a>
+      <a href="#reportage" data-route="reportage">Репортаж</a>
+      <a href="../obo-mne/index.html">Обо мне</a>
+      <a href="https://t.me/acterMK" class="menu__tg">t.me/acterMK</a>
+    </nav>
+    <div class="top__tools">
+      <button type="button" class="chip" id="mode-btn" aria-pressed="false">▦ Сетка</button>
+      <button type="button" class="burger" id="burger" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <!-- ПОКАЗ -->
+  <main class="show" id="show" aria-live="polite">
+    <div class="show__bg" id="show-bg"></div>
+    <img class="show__img" id="show-img" alt="" />
+    <button type="button" class="show__nav prev" id="s-prev" aria-label="Назад">‹</button>
+    <button type="button" class="show__nav next" id="s-next" aria-label="Вперёд">›</button>
+    <div class="credits" id="credits">
+      <p class="credits__k" id="c-year"></p>
+      <h1 class="credits__t" id="c-title"></h1>
+      <p class="credits__w" id="c-who"></p>
+      <a class="credits__l" id="c-link" target="_blank" rel="noopener" hidden>О фильме ↗</a>
+    </div>
+    <div class="counter"><span id="cnt-now">1</span><i>/</i><span id="cnt-all">1</span></div>
+    <div class="bar"><i id="bar-fill"></i></div>
+    <button type="button" class="play" id="play-btn" aria-label="Автопоказ">▶ Автопоказ</button>
+    <p class="hint">← → · колесо · свайп · пробел</p>
+  </main>
+
+  <!-- СЕТКА -->
+  <section class="gridview" id="gridview" hidden>
+    <div class="gridview__head">
+      <h1 id="g-title">—</h1>
+      <p><span id="g-count">—</span> кадров</p>
+    </div>
+    <div class="jgrid" id="jgrid"></div>
+    <p class="proto-foot">Запасной <b>#5</b> · без сайдбара · <a href="../index.html">← рабочий сайт (#4)</a></p>
+  </section>
+
+  <script src="./proto.js"></script>
+</body>
+</html>
