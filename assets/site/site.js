@@ -71,6 +71,28 @@
   /* ---------- rail / duo (карусель по кругу) ---------- */
   let railSetW = 0;
   let railBusy = false;
+  let suppressCardClick = false;
+
+  function projectItems(p) {
+    const bySrc = new Map(data.galleries.kino.items.map((x) => [x.src, x]));
+    return p.items.map((s) => bySrc.get(s)).filter(Boolean);
+  }
+
+  function openProject(pi, withLb) {
+    const p = data.projects[Number(pi)];
+    if (!p) return;
+    const route = "p/" + pi;
+    // hashchange бывает async — сразу render + lightbox
+    if (location.hash.slice(1) !== route) location.hash = route;
+    render(route);
+    if (withLb) {
+      const items = projectItems(p);
+      if (items.length) {
+        list = items;
+        openLb(0);
+      }
+    }
+  }
 
   function makePcard(p) {
     const b = document.createElement("button");
@@ -83,7 +105,10 @@
       `<img src="${esc(p.thumb)}" alt="" loading="lazy" />` +
       `<span class="pcard__t"><span class="pcard__y">${esc(p.year || "")}</span>` +
       `<span class="pcard__n">${esc(p.film)}</span><span class="pcard__c">${n} ${ending}</span></span>`;
-    b.addEventListener("click", () => go("p/" + b.dataset.pi));
+    b.addEventListener("click", () => {
+      if (suppressCardClick) { suppressCardClick = false; return; }
+      openProject(b.dataset.pi, true);
+    });
     return b;
   }
 
@@ -257,10 +282,8 @@
     if (route.startsWith("p/")) {
       const p = data.projects[Number(route.slice(2))];
       if (!p) return showHome();
-      const byThumb = new Map(data.galleries.kino.items.map((x) => [x.src, x]));
-      const items = p.items.map((s) => byThumb.get(s)).filter(Boolean);
       setActive("kino");
-      return showList(p.year ? "Проект · " + p.year : "Проект", p.film, items, p.link);
+      return showList(p.year ? "Проект · " + p.year : "Проект", p.film, projectItems(p), p.link);
     }
     const g = data.galleries[route];
     if (!g) return showHome();
@@ -324,7 +347,10 @@
   document.querySelector(".side__logo").addEventListener("click", (e) => { e.preventDefault(); go("home"); });
   $("burger").onclick = () => $("side-nav").classList.toggle("is-open");
   $("back").onclick = () => history.length > 1 ? history.back() : go("home");
-  $("hero-open").onclick = () => { const p = heroSlides[heroIdx]; go("p/" + data.projects.indexOf(p)); };
+  $("hero-open").onclick = () => {
+    const p = heroSlides[heroIdx];
+    openProject(data.projects.indexOf(p), true);
+  };
   $("hero-prev").onclick = () => { showHero(heroIdx - 1); restartHero(); };
   $("hero-next").onclick = () => { showHero(heroIdx + 1); restartHero(); };
   $("projects-open").onclick = () => go("kino");
@@ -358,21 +384,36 @@
   railWrap.addEventListener("wheel", onRailWheel, { passive: false });
   railEl.addEventListener("wheel", onRailWheel, { passive: false });
 
+  // drag ленты с порогом — клик по карточке не глотается
   let railDragX = 0;
   let railDragLeft = 0;
   let railDragging = false;
+  let railMoved = false;
+  const DRAG_THRESHOLD = 8;
   railEl.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.target.closest && e.target.closest(".rail-nav")) return;
     railDragging = true;
+    railMoved = false;
     railDragX = e.clientX;
     railDragLeft = railEl.scrollLeft;
-    railEl.setPointerCapture(e.pointerId);
   });
   railEl.addEventListener("pointermove", (e) => {
     if (!railDragging) return;
-    railEl.scrollLeft = railDragLeft - (e.clientX - railDragX);
+    const dx = e.clientX - railDragX;
+    if (!railMoved && Math.abs(dx) < DRAG_THRESHOLD) return;
+    if (!railMoved) {
+      railMoved = true;
+      try { railEl.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    railEl.scrollLeft = railDragLeft - dx;
   });
-  const endDrag = () => { if (!railDragging) return; railDragging = false; snapRailLoop(); };
+  const endDrag = () => {
+    if (!railDragging) return;
+    suppressCardClick = railMoved;
+    railDragging = false;
+    if (railMoved) snapRailLoop();
+  };
   railEl.addEventListener("pointerup", endDrag);
   railEl.addEventListener("pointercancel", endDrag);
 
