@@ -68,7 +68,7 @@
 ### Ждёт / ограничения
 
 - Свежего полного бэкапа из «Резервные копии» Timeweb на диске нет — есть `uploads.zip` + SQL + срезы 2018.
-- Live `https://michelpictures.ru/` (2026-12-06): hero curated + «Аргентина» снята (`?v=20261206c`), projects **11** / kino **87**, Pages `built`.
+- Live `https://michelpictures.ru/` (2026-12-07): клик → лайтбокс (`?v=20261207a`), Pages `built`.
 
 ### Ждёт решения человека
 
