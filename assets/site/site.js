@@ -440,8 +440,7 @@
       return { main: t[0], a: t[1], b: t[2], k: "Главная", t: `${projs.length} проектов` };
     }
     if (view === "about") {
-      const t = pickThumbs(projs.map((p) => ({ thumb: p.thumb })), [0.55, 0.15, 0.85]);
-      return { main: t[0], a: t[1], b: t[2], k: "Обо мне", t: `${ABOUT_FILMS.length} ролей` };
+      return { brand: true };
     }
     const gal = g[view];
     if (!gal) return null;
@@ -452,24 +451,34 @@
     };
   }
   function showPeek(a) {
+    if (document.body.classList.contains("is-touch")) return;
     const info = peekInfo(a.dataset.view);
     if (!info) return;
-    $("peek-main").src = "" + info.main;
-    $("peek-a").src = "" + info.a;
-    $("peek-b").src = "" + info.b;
-    $("peek-k").textContent = info.k;
-    $("peek-t").textContent = info.t;
+    const brand = !!info.brand;
+    peek.classList.toggle("is-brand", brand);
+    const brandEl = $("peek-brand");
+    if (brandEl) brandEl.hidden = !brand;
+    if (!brand) {
+      $("peek-main").src = "" + info.main;
+      $("peek-a").src = "" + info.a;
+      $("peek-b").src = "" + info.b;
+      $("peek-k").textContent = info.k;
+      $("peek-t").textContent = info.t;
+    }
     const r = a.getBoundingClientRect();
+    const railRight = railNav.getBoundingClientRect().right;
     peek.classList.add("is-on");
-    const h = peek.offsetHeight || 300;
-    peek.style.top = Math.max(12, Math.min(window.innerHeight - h - 12, r.top - 24)) + "px";
+    const pw = peek.offsetWidth || 280;
+    const h = peek.offsetHeight || 180;
+    peek.style.left = Math.max(12, Math.min(railRight + 14, window.innerWidth - pw - 12)) + "px";
+    peek.style.top = Math.max(12, Math.min(window.innerHeight - h - 12, r.top - 12)) + "px";
   }
   function hidePeek() { clearTimeout(peekTimer); peek.classList.remove("is-on"); }
   document.querySelectorAll("#side-nav a").forEach((a) => {
     const on = () => {
-      if (innerWidth <= 980) return;
+      if (document.body.classList.contains("is-touch")) return;
       clearTimeout(peekTimer);
-      peekTimer = setTimeout(() => showPeek(a), peek.classList.contains("is-on") ? 0 : 160);
+      peekTimer = setTimeout(() => showPeek(a), peek.classList.contains("is-on") ? 0 : 120);
     };
     a.addEventListener("mouseenter", on);
     a.addEventListener("focus", on);
@@ -727,7 +736,7 @@
   totop.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   syncScrollUi();
 
-  fetch("assets/site/data.json?v=20261209a")
+  fetch("assets/site/data.json?v=20261209d")
     .then((r) => r.json())
     .then((j) => {
       data = j;
