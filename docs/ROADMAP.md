@@ -65,7 +65,7 @@
 
 ### A. Новый UX галерей
 
-- ☐ Смок на live после merge/push: кадры + lightbox + редиректы `/fotosessii` `/kino` `/reportage` `/obo-mne`
+- ✅ Смок на live после merge/push: fotosessii **42** + LB `1/42`; kino **11**/**87**; about OK; `?v=20261209a`
 - ☐ Репортаж по событиям (нужна разметка кадров)
 - ☐ Портрет для «Обо мне» — по желанию
 - ☐ При желании: `#5` → запас/снять (`preview-gallery-5/`)
